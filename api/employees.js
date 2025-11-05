@@ -69,31 +69,37 @@ router.get('/summary', async (req, res) => {
 router.post('/many', async (req, res) => {
     try {
         await pool.connect();
-        const employeesTable = new mssql.Table();
+        const transaction = new mssql.Transaction(pool);
+        await transaction.begin();
 
-        employeesTable.columns.add('Code', mssql.VarChar(50));
-        employeesTable.columns.add('Name', mssql.VarChar(50));
-        employeesTable.columns.add('Job', mssql.VarChar(50));
-        employeesTable.columns.add('Salary', mssql.Int);
-        employeesTable.columns.add('Department', mssql.VarChar(50));
+        try {
+            const maxResult = await transaction.request()
+                .query('SELECT MAX(Id) AS MaxId FROM Employee');
+            const maxId = maxResult.recordset[0].MaxId || 0;
 
-        const employees = req.body;
-        employees.forEach(employee => {
-            employeesTable.rows.add(
-                employee.Code,
-                employee.Name,
-                employee.Job,
-                employee.Salary,
-                employee.Department
-            )
-        });
+            const employees = req.body;
+            for (const employee of employees) {
+                await transaction.request()
+                    .input('Code', mssql.VarChar(50), employee.Code)
+                    .input('Name', mssql.VarChar(50), employee.Name)
+                    .input('Job', mssql.VarChar(50), employee.Job)
+                    .input('Salary', mssql.Int, employee.Salary)
+                    .input('Department', mssql.VarChar(50), employee.Department)
+                    .query('INSERT INTO Employee (Code, Name, Job, Salary, Department) VALUES (@Code, @Name, @Job, @Salary, @Department)');
+            }
 
-        const request = pool.request();
-        request.input('Employees', employeesTable);
+            const result = await transaction.request()
+                .input('MaxId', mssql.Int, maxId)
+                .query('SELECT * FROM Employee WHERE Id > @MaxId');
 
-        const result = await request.execute('AddEmployees');
-        const newEmployees = result.recordset;
-        res.json(newEmployees);
+            await transaction.commit();
+
+            const newEmployees = result.recordset;
+            res.json(newEmployees);
+        } catch (err) {
+            await transaction.rollback();
+            throw err;
+        }
     } catch (error) {
         res.status(500).json(error);
     }
