@@ -41,25 +41,6 @@ INSERT [dbo].[Employee] ([Id], [Code], [Name], [Job], [Salary], [Department]) VA
 SET IDENTITY_INSERT [dbo].[Employee] OFF
 GO
 
-/****** Object:  StoredProcedure [dbo].[SearchEmployee]    Script Date: 12/28/2020 6:53:18 PM ******/
-SET ANSI_NULLS ON
-GO
-
-SET QUOTED_IDENTIFIER ON
-GO
--- =============================================
--- Author:		Zaki Mohammed
--- Create date: 8:05 PM 5/13/2020
--- Description:	Search employee by name
--- =============================================
-CREATE PROCEDURE [dbo].[SearchEmployee]
-	@Name VARCHAR(100)
-AS
-BEGIN
-	SELECT * FROM Employee WHERE LOWER(Name) LIKE '%' + LOWER(@Name) + '%'
-END
-GO
-
 /****** Object:  StoredProcedure [dbo].[GetEmployeesStatus]    Script Date: 12/28/2020 6:53:52 PM ******/
 SET ANSI_NULLS ON
 GO

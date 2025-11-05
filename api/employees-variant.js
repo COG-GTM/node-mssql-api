@@ -5,7 +5,7 @@ const router = express.Router();
 
 router.get('/search', async (req, res) => {
     try {
-        const result = await dataAccess.execute(`SearchEmployee`, [
+        const result = await dataAccess.query(`SELECT * FROM Employee WHERE LOWER(Name) LIKE '%' + LOWER(@Name) + '%'`, [
             { name: 'Name', value: req.query.name }
         ]);
         const employees = result.recordset;

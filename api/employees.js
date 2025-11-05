@@ -21,7 +21,7 @@ router.get('/search', async (req, res) => {
         await pool.connect();
         const result = await pool.request()
             .input('Name', req.query.name)
-            .execute(`SearchEmployee`);
+            .query(`SELECT * FROM Employee WHERE LOWER(Name) LIKE '%' + LOWER(@Name) + '%'`);
         const employees = result.recordset;
 
         res.json(employees);
