@@ -52,20 +52,38 @@ router.get('/summary', async (req, res) => {
 });
 router.post('/many', async (req, res) => {
     try {
-        const employees = req.body;
-        const employeesTable = dataAccess.generateTable([
-            { name: 'Code', type: dataAccess.mssql.TYPES.VarChar(50) },
-            { name: 'Name', type: dataAccess.mssql.TYPES.VarChar(50) },
-            { name: 'Job', type: dataAccess.mssql.TYPES.VarChar(50) },
-            { name: 'Salary', type: dataAccess.mssql.TYPES.Int },
-            { name: 'Department', type: dataAccess.mssql.TYPES.VarChar(50) }
-        ], employees);
+        await dataAccess.connect();
+        const transaction = new dataAccess.mssql.Transaction(dataAccess.pool);
+        await transaction.begin();
 
-        const result = await dataAccess.execute(`AddEmployees`, [
-            { name: 'Employees', value: employeesTable }
-        ]);
-        const newEmployees = result.recordset;
-        res.json(newEmployees);
+        try {
+            const maxResult = await transaction.request()
+                .query('SELECT MAX(Id) AS MaxId FROM Employee');
+            const maxId = maxResult.recordset[0].MaxId || 0;
+
+            const employees = req.body;
+            for (const employee of employees) {
+                await transaction.request()
+                    .input('Code', dataAccess.mssql.VarChar(50), employee.Code)
+                    .input('Name', dataAccess.mssql.VarChar(50), employee.Name)
+                    .input('Job', dataAccess.mssql.VarChar(50), employee.Job)
+                    .input('Salary', dataAccess.mssql.Int, employee.Salary)
+                    .input('Department', dataAccess.mssql.VarChar(50), employee.Department)
+                    .query('INSERT INTO Employee (Code, Name, Job, Salary, Department) VALUES (@Code, @Name, @Job, @Salary, @Department)');
+            }
+
+            const result = await transaction.request()
+                .input('MaxId', dataAccess.mssql.Int, maxId)
+                .query('SELECT * FROM Employee WHERE Id > @MaxId');
+
+            await transaction.commit();
+
+            const newEmployees = result.recordset;
+            res.json(newEmployees);
+        } catch (err) {
+            await transaction.rollback();
+            throw err;
+        }
     } catch (error) {
         console.log(error)
         res.status(500).json(error);
