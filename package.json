@@ -14,9 +14,9 @@
   "author": "Zaki Mohammed",
   "license": "ISC",
   "dependencies": {
-    "dotenv": "^8.2.0",
-    "express": "^4.17.1",
-    "mssql": "^6.3.0"
+    "dotenv": "^8.6.0",
+    "express": "^4.22.1",
+    "mssql": "^6.4.1"
   },
   "devDependencies": {
     "nodemon": "^2.0.22"
