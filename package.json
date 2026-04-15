@@ -19,6 +19,6 @@
     "mssql": "^6.4.1"
   },
   "devDependencies": {
-    "nodemon": "^2.0.22"
+    "nodemon": "^3.1.14"
   }
 }
