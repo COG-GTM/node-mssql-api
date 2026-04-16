@@ -15,7 +15,7 @@
   "license": "ISC",
   "dependencies": {
     "dotenv": "^17.4.2",
-    "express": "^4.22.1",
+    "express": "^5.2.1",
     "mssql": "^6.4.1"
   },
   "devDependencies": {
