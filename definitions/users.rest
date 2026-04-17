@@ -2,3 +2,30 @@
 
 #### Get All Users
 GET http://localhost:3000/api/users
+
+#### Get User
+GET http://localhost:3000/api/users/1
+
+#### Add User
+POST http://localhost:3000/api/users
+content-type: application/json
+
+{
+    "FirstName": "John",
+    "LastName": "Doe",
+    "Email": "john.doe@example.com"
+}
+
+#### Update User
+PUT http://localhost:3000/api/users/1
+content-type: application/json
+
+{
+    "Id": 1,
+    "FirstName": "John",
+    "LastName": "Smith",
+    "Email": "john.smith@example.com"
+}
+
+#### Delete User
+DELETE http://localhost:3000/api/users/1
