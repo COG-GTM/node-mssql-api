@@ -52,7 +52,10 @@ router.get('/summary', async (req, res) => {
 });
 router.post('/many', async (req, res) => {
     try {
-        const employees = req.body;
+        const employees = req.body.map(employee => ({
+            ...employee,
+            Code: employee.Code == null ? employee.Code : String(employee.Code)
+        }));
         const employeesTable = dataAccess.generateTable([
             { name: 'Code', type: dataAccess.mssql.TYPES.VarChar(50) },
             { name: 'Name', type: dataAccess.mssql.TYPES.VarChar(50) },

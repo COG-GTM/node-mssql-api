@@ -80,7 +80,7 @@ router.post('/many', async (req, res) => {
         const employees = req.body;
         employees.forEach(employee => {
             employeesTable.rows.add(
-                employee.Code,
+                employee.Code == null ? employee.Code : String(employee.Code),
                 employee.Name,
                 employee.Job,
                 employee.Salary,
