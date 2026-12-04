@@ -37,11 +37,11 @@ Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
    docker run -d --name mssql -e ACCEPT_EULA=Y -e 'MSSQL_SA_PASSWORD=<your-password>' -p 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
    ```
 
-3. Create the `foo_db` database, then run `scripts/foo_db.sql` in it (creates the `Employee` table, seed rows, the `EmployeeType` table type and the stored procedures). Use the same server as `SQL_SERVER`, e.g. `localhost` for the Docker container or `host\instance` for a named instance:
+3. Create the `foo_db` database, then run `scripts/foo_db.sql` in it (creates the `Employee` table, seed rows, the `EmployeeType` table type and the stored procedures). Use the same server and login as `SQL_SERVER` and `SQL_UID`/`SQL_PWD` (the login needs permission to create a database), e.g. `localhost` for the Docker container or `host\instance` for a named instance:
 
    ```bash
-   sqlcmd -C -S '<SQL_SERVER>' -U sa -P '<your-password>' -Q "CREATE DATABASE foo_db"
-   sqlcmd -C -S '<SQL_SERVER>' -U sa -P '<your-password>' -d foo_db -i scripts/foo_db.sql
+   sqlcmd -C -S '<SQL_SERVER>' -U '<SQL_UID>' -P '<SQL_PWD>' -Q "CREATE DATABASE foo_db"
+   sqlcmd -C -S '<SQL_SERVER>' -U '<SQL_UID>' -P '<SQL_PWD>' -d foo_db -i scripts/foo_db.sql
    ```
 
 4. Set your connection details, either by editing `.env` or by exporting the variables in your shell (shell variables take precedence over `.env`). Do not commit a real password to `.env`:
