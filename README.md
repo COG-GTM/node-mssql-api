@@ -37,7 +37,7 @@ Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
    docker run -d --name mssql -e ACCEPT_EULA=Y -e 'MSSQL_SA_PASSWORD=<your-password>' -p 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
    ```
 
-3. Create the `foo_db` database, then run `scripts/foo_db.sql` in it (creates the `Employee` table, seed rows, the `EmployeeType` table type and the stored procedures). Use the same server and login as `SQL_SERVER` and `SQL_UID`/`SQL_PWD` (the login needs permission to create a database), e.g. `localhost` for the Docker container or `host\instance` for a named instance:
+3. Create the `foo_db` database, then run `scripts/foo_db.sql` in it (creates the `Employee` table, seed rows, the `EmployeeType` table type and the stored procedures). Use the same server and login as `SQL_SERVER` and `SQL_UID`/`SQL_PWD` (the login needs permission to create a database). For the Docker container that is server `localhost`, login `sa` and the `MSSQL_SA_PASSWORD` you chose; for a named instance use `host\instance`:
 
    ```bash
    sqlcmd -C -S '<SQL_SERVER>' -U '<SQL_UID>' -P '<SQL_PWD>' -Q "CREATE DATABASE foo_db"
