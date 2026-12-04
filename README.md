@@ -34,7 +34,7 @@ Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
 2. Optional, to run SQL Server locally in Docker:
 
    ```bash
-   docker run -d --name mssql -e ACCEPT_EULA=Y -e 'MSSQL_SA_PASSWORD=<your-password>' -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+   docker run -d --name mssql -e ACCEPT_EULA=Y -e 'MSSQL_SA_PASSWORD=<your-password>' -p 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
    ```
 
 3. Create the `foo_db` database, then run `scripts/foo_db.sql` in it (creates the `Employee` table, seed rows, the `EmployeeType` table type and the stored procedures):
