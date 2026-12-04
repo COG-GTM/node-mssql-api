@@ -73,7 +73,7 @@ This starts `index.js` with nodemon (restarts on file changes). Use `node index.
 
 ## Test
 
-There are no automated tests (`npm test` is a placeholder that exits with an error). To check the API by hand, start the server and send the requests in `definitions/*.rest` with the REST Client extension, or with curl. The `PUT` and `DELETE` requests there use fixed IDs: change the ID in the URL (and the `Id` in the `PUT` body, which must match) to an `Id` returned by `GET /api/employees`, or they return 404 or 400. The requests and the commands below use port 3000; change it if you set a different `PORT`:
+There are no automated tests (`npm test` is a placeholder that exits with an error). To check the API by hand, start the server and send the requests in `definitions/employees.rest` and `definitions/employees-variant.rest` with the REST Client extension, or with curl (`definitions/users.rest` returns 500 because there is no `User` table). The `PUT` and `DELETE` requests there use fixed IDs: change the ID in the URL (and the `Id` in the `PUT` body, which must match) to an `Id` returned by `GET /api/employees`, or they return 404 or 400. The requests and the commands below use port 3000; change it if you set a different `PORT`:
 
 ```bash
 curl http://localhost:3000/api/employees
