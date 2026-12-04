@@ -13,3 +13,69 @@ Highlighting most of the common scenarios we deal with while calling stored proc
 Check out the CodeOmelet blog post for this project.
 
 Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
+
+# Getting started
+
+## Prerequisites
+
+- Node.js and npm (tested with Node.js 20)
+- A SQL Server instance you can reach with SQL authentication (SQL Server Express, or the `mcr.microsoft.com/mssql/server` Docker image)
+- `sqlcmd`, SQL Server Management Studio or Azure Data Studio to run the schema script
+- Optional: the VS Code [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) extension for the requests in `definitions/`
+
+## Setup
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Optional, to run SQL Server locally in Docker:
+
+   ```bash
+   docker run -d --name mssql -e ACCEPT_EULA=Y -e 'MSSQL_SA_PASSWORD=<your-password>' -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+   ```
+
+3. Create the `foo_db` database, then run `scripts/foo_db.sql` in it (creates the `Employee` table, seed rows, the `EmployeeType` table type and the stored procedures):
+
+   ```bash
+   sqlcmd -C -S localhost -U sa -P '<your-password>' -Q "CREATE DATABASE foo_db"
+   sqlcmd -C -S localhost -U sa -P '<your-password>' -d foo_db -i scripts/foo_db.sql
+   ```
+
+4. Edit `.env` with your connection details (variables already set in the shell take precedence over `.env`):
+
+   | Variable | Meaning |
+   | --- | --- |
+   | `PORT` | HTTP port of the API (default `3000`) |
+   | `NODE_ENV` | Shown in the startup log |
+   | `SQL_SERVER` | SQL Server host or `host\instance` |
+   | `SQL_DATABASE` | Database name (`foo_db`) |
+   | `SQL_UID` / `SQL_PWD` | SQL login and password |
+
+## Build
+
+There is no build step; the app runs straight from source.
+
+## Run
+
+```bash
+npm start
+```
+
+This starts `index.js` with nodemon (restarts on file changes). Use `node index.js` to run without nodemon. The API serves:
+
+- `GET /` welcome page
+- `/api/employees` employee CRUD and stored procedure calls written with `mssql` directly (`api/employees.js`)
+- `/api/employees-variant` the same endpoints through the shared `data-access.js` helper (`api/employees-variant.js`)
+- `/api/users` reads a `User` table, which `scripts/foo_db.sql` does not create
+
+## Test
+
+There are no automated tests (`npm test` is a placeholder that exits with an error). To check the API by hand, start the server and send the requests in `definitions/*.rest` with the REST Client extension, or with curl:
+
+```bash
+curl http://localhost:3000/api/employees
+curl http://localhost:3000/api/employees/status
+```
