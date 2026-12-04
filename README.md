@@ -44,7 +44,7 @@ Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
    sqlcmd -C -S localhost -U sa -P '<your-password>' -d foo_db -i scripts/foo_db.sql
    ```
 
-4. Edit `.env` with your connection details (variables already set in the shell take precedence over `.env`):
+4. Set your connection details, either by editing `.env` or by exporting the variables in your shell (shell variables take precedence over `.env`). Do not commit a real password to `.env`:
 
    | Variable | Meaning |
    | --- | --- |
