@@ -73,7 +73,7 @@ This starts `index.js` with nodemon (restarts on file changes). Use `node index.
 
 ## Test
 
-There are no automated tests (`npm test` is a placeholder that exits with an error). To check the API by hand, start the server and send the requests in `definitions/*.rest` with the REST Client extension, or with curl:
+There are no automated tests (`npm test` is a placeholder that exits with an error). To check the API by hand, start the server and send the requests in `definitions/*.rest` with the REST Client extension, or with curl. The `PUT` and `DELETE` requests there use fixed IDs; change them to an `Id` returned by `GET /api/employees` first, or they return 404:
 
 ```bash
 curl http://localhost:3000/api/employees
