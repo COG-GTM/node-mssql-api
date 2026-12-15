@@ -19,7 +19,7 @@ Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
 ## Prerequisites
 
 - Node.js 22 or later and npm
-- A SQL Server instance (SQL Server Express works) that accepts SQL authentication, or Docker to run one locally
+- A SQL Server instance (SQL Server Express works) that accepts SQL authentication over TCP/IP, or Docker to run one locally (SQL Server Express disables TCP/IP by default; enable it in SQL Server Configuration Manager)
 - SQL Server Management Studio, Azure Data Studio or `sqlcmd` to run the schema script
 - Optional: the VS Code [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) extension for the requests in `definitions/`
 
