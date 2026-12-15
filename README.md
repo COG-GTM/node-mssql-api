@@ -78,6 +78,8 @@ Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
    | `SQL_DATABASE` | Database name (`foo_db`) |
    | `SQL_UID` / `SQL_PWD` | The API's SQL login and password |
 
+   The connection pools in `api/employees.js` and `data-access.js` set `encrypt: false`, so the API does not request TLS. Use a remote server only over a trusted network or with the server configured to force encryption.
+
 ## Build
 
 There is no build step; the app runs straight from source.
