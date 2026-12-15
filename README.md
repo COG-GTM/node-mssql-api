@@ -67,7 +67,7 @@ Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
    ```bash
    # SQL_SERVER: localhost for the Docker container, otherwise your server's host or host\instance
    export SQL_SERVER=localhost SQL_DATABASE=foo_db SQL_UID=foo_api
-   read -rsp 'SQL password: ' SQL_PWD && export SQL_PWD
+   IFS= read -rsp 'SQL password: ' SQL_PWD && export SQL_PWD
    ```
 
    | Variable | Meaning |
