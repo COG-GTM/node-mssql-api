@@ -51,7 +51,7 @@ Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
    docker exec mssql bash -c 'export SQLCMDPASSWORD="$MSSQL_SA_PASSWORD"; /opt/mssql-tools18/bin/sqlcmd -C -b -S localhost -U sa -Q "CREATE DATABASE foo_db" && /opt/mssql-tools18/bin/sqlcmd -C -b -S localhost -U sa -d foo_db -i /tmp/foo_db.sql'
    ```
 
-4. Create a separate login for the API. It only needs to read, write and run the stored procedures in `foo_db`; do not run the API as `sa` or the login you used to create the database. Run these statements as the admin login; `sqlcmd` replaces `$(API_PWD)` with the `API_PWD` environment variable, so the password is not typed into the statement or echoed. For the Docker container:
+4. Create a separate login for the API. It only needs to read, write and run the stored procedures in `foo_db`; do not run the API as `sa` or the login you used to create the database. Run these statements as the admin login; `sqlcmd` replaces `$(API_PWD)` with the `API_PWD` environment variable, so the password is not typed into the statement or echoed. `sqlcmd` inserts the value as raw text, so choose a password without an apostrophe (`'`). For the Docker container:
 
    ```bash
    IFS= read -rsp 'API password: ' API_PWD && export API_PWD
