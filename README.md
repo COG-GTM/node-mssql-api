@@ -44,7 +44,7 @@ Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
    docker run -d --name mssql --env-file ~/.mssql.env -p 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
    ```
 
-3. Create the `foo_db` database, then run `scripts/foo_db.sql` in it (creates the `Employee` table, seed rows, the `EmployeeType` table type and the stored procedures). Do this with an admin login, connected to the server the way you normally do (SSMS, Azure Data Studio, or `sqlcmd` with your server's trusted certificate). For the Docker container, run `sqlcmd` inside the container so it reads the password from the container's environment instead of the command line; `-C` (trust the self-signed certificate) is used only for this connection to the container's own `localhost`, so do not copy it to a remote server:
+3. Create the `foo_db` database, then run `scripts/foo_db.sql` in it (creates the `Employee` table, seed rows, the `EmployeeType` table type and the stored procedures). Do this with an admin login, connected to the server the way you normally do (SSMS, Azure Data Studio, or `sqlcmd` with your server's trusted certificate). For the Docker container, run `sqlcmd` inside the container so it reads the password from the container's environment instead of the command line; `-C` (trust the self-signed certificate) is used only for this connection to the container's own `localhost`, so do not copy it to a remote server. Wait until `docker logs mssql` shows `SQL Server is now ready for client connections` before running it, or the login times out:
 
    ```bash
    docker cp scripts/foo_db.sql mssql:/tmp/foo_db.sql
