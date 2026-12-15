@@ -51,16 +51,24 @@ Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
    docker exec mssql bash -c 'export SQLCMDPASSWORD="$MSSQL_SA_PASSWORD"; /opt/mssql-tools18/bin/sqlcmd -C -b -S localhost -U sa -Q "CREATE DATABASE foo_db" && /opt/mssql-tools18/bin/sqlcmd -C -b -S localhost -U sa -d foo_db -i /tmp/foo_db.sql'
    ```
 
-4. Create a separate login for the API. It only needs to read, write and run the stored procedures in `foo_db`; do not run the API as `sa` or the login you used to create the database. Run this as the admin login (for the Docker container: `docker exec -it mssql bash -c 'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa'`, then type the statements followed by `GO`):
+4. Create a separate login for the API. It only needs to read, write and run the stored procedures in `foo_db`; do not run the API as `sa` or the login you used to create the database. Run these statements as the admin login; `sqlcmd` replaces `$(API_PWD)` with the `API_PWD` environment variable, so the password is not typed into the statement or echoed. For the Docker container:
 
-   ```sql
-   CREATE LOGIN foo_api WITH PASSWORD = '<strong-api-password>';
+   ```bash
+   IFS= read -rsp 'API password: ' API_PWD && export API_PWD
+   docker exec -i -e API_PWD mssql bash -c 'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -C -b -S localhost -U sa' <<'SQL'
+   CREATE LOGIN foo_api WITH PASSWORD = '$(API_PWD)';
+   GO
    USE foo_db;
    CREATE USER foo_api FOR LOGIN foo_api;
    ALTER ROLE db_datareader ADD MEMBER foo_api;
    ALTER ROLE db_datawriter ADD MEMBER foo_api;
    GRANT EXECUTE TO foo_api;
+   GO
+   SQL
+   unset API_PWD
    ```
+
+   On another server, run the same statements with `sqlcmd` (with `API_PWD` exported) or your SQL tool.
 
 5. Set the connection details as environment variables in the shell that starts the API. Variables already set in the shell take precedence over the tracked `.env` file, so keep real passwords out of `.env`. `read -rs` prompts for the password without echoing it or saving it in shell history:
 
