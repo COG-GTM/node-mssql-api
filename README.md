@@ -104,8 +104,10 @@ The routes have no authentication and the server listens on all network interfac
 There are no automated tests (`npm test` is a placeholder that exits with an error). To check the API by hand, start the server and send the requests in `definitions/employees.rest` and `definitions/employees-variant.rest` with the REST Client extension, or use curl:
 
 ```bash
-curl http://localhost:3000/api/employees
-curl http://localhost:3000/api/employees/status
+curl -fsS http://localhost:3000/api/employees
+curl -fsS http://localhost:3000/api/employees/status
 ```
 
-The `PUT` and `DELETE` requests in `definitions/` use fixed IDs: change the ID in the URL (and the matching `Id` in the `PUT` body) to an `Id` returned by `GET /api/employees`, or they return 404 or 400. For `DELETE`, use an `Id` you added with a `POST` request so the seeded rows stay in place.
+`-f` makes curl exit non-zero when the API returns an error such as HTTP 500. The commands above and the requests in `definitions/` use port 3000; change it if you set a different `PORT`.
+
+The `PUT` and `DELETE` requests in `definitions/` use fixed IDs: change the ID in the URL (and the matching `Id` in the `PUT` body) to an `Id` you added with a `POST` request, so the seeded rows stay in place; other IDs return 404 or 400.
