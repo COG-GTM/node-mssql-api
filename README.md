@@ -65,6 +65,7 @@ Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
 5. Set the connection details as environment variables in the shell that starts the API. Variables already set in the shell take precedence over the tracked `.env` file, so keep real passwords out of `.env`. `read -rs` prompts for the password without echoing it or saving it in shell history:
 
    ```bash
+   # SQL_SERVER: localhost for the Docker container, otherwise your server's host or host\instance
    export SQL_SERVER=localhost SQL_DATABASE=foo_db SQL_UID=foo_api
    read -rsp 'SQL password: ' SQL_PWD && export SQL_PWD
    ```
