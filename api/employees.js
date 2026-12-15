@@ -9,6 +9,7 @@ const config = {
     database: process.env.SQL_DATABASE,
     user: process.env.SQL_UID,
     password: process.env.SQL_PWD,
+    validateConnection: 'socket',
     options: {
         encrypt: false,
         enableArithAbort: false
