@@ -9,6 +9,7 @@ const config = {
     database: process.env.SQL_DATABASE,
     user: process.env.SQL_UID,
     password: process.env.SQL_PWD,
+    validateConnection: 'socket',
     options: {
         encrypt: false,
         enableArithAbort: false
@@ -80,11 +81,11 @@ router.post('/many', async (req, res) => {
         const employees = req.body;
         employees.forEach(employee => {
             employeesTable.rows.add(
-                employee.Code,
-                employee.Name,
-                employee.Job,
+                employee.Code?.toString(),
+                employee.Name?.toString(),
+                employee.Job?.toString(),
                 employee.Salary,
-                employee.Department
+                employee.Department?.toString()
             )
         });
 
