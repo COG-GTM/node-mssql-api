@@ -68,7 +68,7 @@ Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
    unset API_PWD
    ```
 
-   On another server, run the same statements with `sqlcmd` (with `API_PWD` exported) or your SQL tool.
+   On another server, run the same statements with `sqlcmd` (with `API_PWD` exported), or in SSMS with SQLCMD mode on (Query > SQLCMD Mode) after replacing `$(API_PWD)` with the password.
 
 5. Set the connection details as environment variables in the shell that starts the API. Variables already set in the shell take precedence over the tracked `.env` file, so keep real passwords out of `.env`. `read -rs` prompts for the password without echoing it or saving it in shell history:
 
