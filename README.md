@@ -97,6 +97,8 @@ This starts `index.js` with nodemon (restarts on file changes). Use `node index.
 - `/api/employees-variant` the same endpoints through the shared `data-access.js` helper (`api/employees-variant.js`)
 - `/api/users` reads a `User` table, which `scripts/foo_db.sql` does not create, so it returns 500
 
+The routes have no authentication and the server listens on all network interfaces, so run it only on a trusted machine or network.
+
 ## Test
 
 There are no automated tests (`npm test` is a placeholder that exits with an error). To check the API by hand, start the server and send the requests in `definitions/employees.rest` and `definitions/employees-variant.rest` with the REST Client extension, or use curl:
