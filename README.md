@@ -78,7 +78,7 @@ Link: http://codeomelet.com/posts/calling-stored-procedure-with-nodejs-and-mssql
    | `SQL_DATABASE` | Database name (`foo_db`) |
    | `SQL_UID` / `SQL_PWD` | The API's SQL login and password |
 
-   The connection pools in `api/employees.js` and `data-access.js` set `encrypt: false`, so the API does not request TLS. Use a remote server only over a trusted network or with the server configured to force encryption.
+   The connection pools in `api/employees.js` and `data-access.js` set `encrypt: false`, so the API does not request TLS. The driver refuses to connect to a server that forces encryption, so use a remote server only over a trusted network.
 
 ## Build
 
